@@ -41,4 +41,26 @@
 1. Я ожидала, что все файлы из testing перенесутся в HW1.
 2. На самом деле: frequent_kmers.py добавился, а neighbors.py — нет.
 3. Причина: Git запомнил, что neighbors.py уже был отменён через revert, и не считает его новым при еще одном merge.
-4. Файл восстановлен командой git revert <ХЕШ_REVERT_КОММИТА>.
+4. Файл восстановлен командой git revert 5292f21.
+
+### Команды по порядку
+1. Проверить состояние репозитория и историю:
+
+   ```bash
+   git status
+   git log --oneline --graph --all
+
+2. Найти хеш revert-коммита, который отменил neighbors.py:
+   ```bash
+   git log --oneline --all -- neighbors.py
+3. Отменить revert (то есть восстановить файл):
+   ```bash
+   git revert 5292f21
+4. Проверить, что файл появился:
+   ```bash
+   git status
+   ls neighbors.py
+5. Отправить изменения на GitHub:
+   ```bash
+   git push origin HW1
+   
